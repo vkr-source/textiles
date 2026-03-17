@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Virasat Textiles – Premium Indian Fabrics & Clothing. Order via WhatsApp." />
+  <title>Virasat Textiles – Premium Indian Fabrics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* =============================================
+       CSS CUSTOM PROPERTIES
+    ============================================= */
+    :root {
+      --cream:        #fdf8f0;
+      --cream-dark:   #f5ead6;
+      --maroon:       #7B1818;
+      --maroon-light: #a02020;
+      --maroon-dark:  #5a1010;
+      --gold:         #C9A84C;
+      --gold-light:   #e2c97e;
+      --gold-pale:    #fdf3d7;
+      --text-dark:    #1e0f0f;
+      --text-mid:     #5a3a2a;
+      --text-light:   #9a7060;
+      --white:        #ffffff;
+      --shadow-sm:    0 2px 8px rgba(123,24,24,0.08);
+      --shadow-md:    0 6px 24px rgba(123,24,24,0.12);
+      --shadow-lg:    0 16px 48px rgba(123,24,24,0.18);
+      --radius-sm:    6px;
+      --radius-md:    12px;
+      --radius-lg:    20px;
+      --transition:   all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* =============================================
+       RESET & BASE
+    ============================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    img { display: block; max-width: 100%; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+    input, select { font-family: inherit; }
+    a { text-decoration: none; color: inherit; }
+
+    /* =============================================
+       SCROLLBAR
+    ============================================= */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--cream-dark); }
+    ::-webkit-scrollbar-thumb { background: var(--maroon); border-radius: 3px; }
+
+    /* =============================================
+       DECORATIVE PATTERN BACKGROUND
+    ============================================= */
+    .bg-pattern {
+      background-image:
+        radial-gradient(circle at 15% 25%, rgba(201,168,76,0.12) 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(123,24,24,0.08) 0%, transparent 45%);
+    }
+
+    /* =============================================
+       STICKY HEADER
+    ============================================= */
+    #site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--maroon);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.25);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      height: 68px;
+      gap: 16px;
+    }
+
+    /* Logo */
+    .logo-wrap { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .logo-icon {
+      width: 40px; height: 40px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+    }
+    .logo-text { font-family: 'Playfair Display', serif; }
+    .logo-text .name { display: block; color: var(--white); font-size: 1.3rem; font-weight: 700; line-height: 1.1; }
+    .logo-text .tagline { display: block; color: var(--gold-light); font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 400; }
+
+    /* Search bar */
+    .search-wrap {
+      flex: 1;
+      max-width: 440px;
+      position: relative;
+    }
+    .search-wrap input {
+      width: 100%;
+      padding: 9px 16px 9px 42px;
+      border-radius: 50px;
+      border: 2px solid transparent;
+      background: rgba(255,255,255,0.12);
+      color: var(--white);
+      font-size: 0.88rem;
+      outline: none;
+      transition: var(--transition);
+    }
+    .search-wrap input::placeholder { color: rgba(255,255,255,0.55); }
+    .search-wrap input:focus {
+      background: rgba(255,255,255,0.18);
+      border-color: var(--gold-light);
+    }
+    .search-icon {
+      position: absolute;
+      left: 14px; top: 50%;
+      transform: translateY(-50%);
+      color: rgba(255,255,255,0.6);
+      pointer-events: none;
+      font-size: 15px;
+    }
+
+    /* Header actions */
+    .header-actions { display: flex; align-items: center; gap: 6px; }
+    .icon-btn {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold-light);
+      font-size: 18px;
+      transition: var(--transition);
+      background: rgba(255,255,255,0.08);
+    }
+    .icon-btn:hover { background: rgba(255,255,255,0.18); color: var(--white); }
+
+    /* Nav bar */
+    #category-nav {
+      background: var(--maroon-dark);
+      border-top: 1px solid rgba(255,255,255,0.1);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    #category-nav::-webkit-scrollbar { display: none; }
+    .nav-list {
+      display: flex;
+      list-style: none;
+      padding: 0 5%;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .nav-list li a {
+      display: block;
+      padding: 10px 14px;
+      color: rgba(255,255,255,0.75);
+      font-size: 0.83rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      transition: var(--transition);
+      border-bottom: 2px solid transparent;
+    }
+    .nav-list li a:hover,
+    .nav-list li a.active {
+      color: var(--gold-light);
+      border-bottom-color: var(--gold-light);
+    }
+
+    /* =============================================
+       HERO BANNER
+    ============================================= */
+    #hero {
+      background: linear-gradient(135deg, var(--maroon-dark) 0%, var(--maroon) 50%, #9e2a2a 100%);
+      padding: 64px 5% 72px;
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-content { position: relative; max-width: 600px; }
+    .hero-eyebrow {
+      display: inline-block;
+      background: rgba(201,168,76,0.2);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 50px;
+      margin-bottom: 18px;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      color: var(--white);
+      font-weight: 700;
+      line-height: 1.18;
+      margin-bottom: 16px;
+    }
+    .hero-title em { color: var(--gold-light); font-style: italic; }
+    .hero-sub {
+      color: rgba(255,255,255,0.75);
+      font-size: 1.05rem;
+      font-weight: 300;
+      margin-bottom: 30px;
+      max-width: 460px;
+    }
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold);
+      color: var(--maroon-dark);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 13px 28px;
+      border-radius: 50px;
+      transition: var(--transition);
+      box-shadow: 0 4px 20px rgba(201,168,76,0.4);
+    }
+    .hero-btn:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(201,168,76,0.5);
+    }
+    .hero-float {
+      position: absolute;
+      right: 5%;
+      top: 50%;
+      transform: translateY(-50%);
+      display: none;
+      font-size: 8rem;
+      opacity: 0.12;
+      user-select: none;
+    }
+
+    /* =============================================
+       MAIN CONTENT WRAPPER
+    ============================================= */
+    main { padding: 48px 5% 80px; max-width: 1400px; margin: 0 auto; }
+
+    /* Section header */
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      color: var(--maroon);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .section-title span {
+      display: block;
+      font-size: 0.8rem;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
+      color: var(--text-light);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .product-count {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      background: var(--cream-dark);
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-weight: 500;
+    }
+
+    /* Active category heading */
+    #active-category-label { margin-bottom: 32px; }
+
+    /* =============================================
+       CATEGORY FILTER PILLS (mobile horizontal scroll)
+    ============================================= */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 32px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .filter-bar::-webkit-scrollbar { display: none; }
+    .filter-pill {
+      flex-shrink: 0;
+      padding: 7px 18px;
+      border-radius: 50px;
+      border: 2px solid var(--cream-dark);
+      background: var(--white);
+      color: var(--text-mid);
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .filter-pill:hover { border-color: var(--maroon); color: var(--maroon); }
+    .filter-pill.active {
+      background: var(--maroon);
+      border-color: var(--maroon);
+      color: var(--white);
+    }
+
+    /* =============================================
+       PRODUCT GRID
+    ============================================= */
+    #product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    /* =============================================
+       PRODUCT CARD
+    ============================================= */
+    .product-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      animation: fadeSlideUp 0.5s ease both;
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Card image */
+    .card-img-wrap {
+      position: relative;
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      background: var(--cream-dark);
+    }
+    .card-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+    .product-card:hover .card-img-wrap img { transform: scale(1.07); }
+
+    .card-badge {
+      position: absolute;
+      top: 10px; left: 10px;
+      background: var(--maroon);
+      color: var(--white);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 50px;
+    }
+    .card-badge.new { background: #2d7a2d; }
+    .card-badge.sale { background: var(--gold); color: var(--maroon-dark); }
+
+    .wishlist-btn {
+      position: absolute;
+      top: 10px; right: 10px;
+      width: 32px; height: 32px;
+      background: rgba(255,255,255,0.9);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px;
+      transition: var(--transition);
+      opacity: 0;
+    }
+    .product-card:hover .wishlist-btn { opacity: 1; }
+    .wishlist-btn:hover { background: #fee2e2; color: #dc2626; }
+
+    /* Card body */
+    .card-body {
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-category {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      line-height: 1.3;
+    }
+    .card-desc {
+      font-size: 0.78rem;
+      color: var(--text-light);
+      line-height: 1.5;
+    }
+
+    /* Price */
+    .card-price-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .price-display {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--maroon);
+    }
+    .price-original {
+      font-size: 0.82rem;
+      color: var(--text-light);
+      text-decoration: line-through;
+    }
+    .price-save {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #2d7a2d;
+      background: #dcfce7;
+      padding: 2px 7px;
+      border-radius: 50px;
+    }
+
+    /* Qty selector */
+    .qty-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .qty-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-mid);
+    }
+    .qty-ctrl {
+      display: flex;
+      align-items: center;
+      border: 2px solid var(--cream-dark);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+    .qty-btn {
+      width: 30px; height: 30px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--cream-dark);
+      color: var(--maroon);
+      font-size: 1rem;
+      font-weight: 700;
+      transition: var(--transition);
+      border: none;
+    }
+    .qty-btn:hover { background: var(--maroon); color: var(--white); }
+    .qty-val {
+      min-width: 32px;
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      padding: 0 6px;
+    }
+
+    /* WhatsApp button */
+    .wa-btn {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #25D366;
+      color: var(--white);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      transition: var(--transition);
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+    .wa-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0);
+      transition: var(--transition);
+    }
+    .wa-btn:hover { background: #1da851; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(37,211,102,0.4); }
+    .wa-btn:active { transform: scale(0.98); }
+    .wa-btn.loading { opacity: 0.8; pointer-events: none; }
+    .wa-btn svg { flex-shrink: 0; }
+
+    /* Spinner */
+    .spinner {
+      width: 16px; height: 16px;
+      border: 2px solid rgba(255,255,255,0.4);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+      display: none;
+    }
+    .wa-btn.loading .btn-text { display: none; }
+    .wa-btn.loading .spinner { display: block; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* =============================================
+       TOAST NOTIFICATION
+    ============================================= */
+    #toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #1a1a1a;
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 50px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 9999;
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s;
+      opacity: 0;
+      pointer-events: none;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    }
+    #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+    #toast .toast-icon { font-size: 18px; }
+
+    /* =============================================
+       NO RESULTS
+    ============================================= */
+    #no-results {
+      display: none;
+      text-align: center;
+      padding: 64px 20px;
+      grid-column: 1 / -1;
+    }
+    #no-results .no-icon { font-size: 3.5rem; margin-bottom: 16px; }
+    #no-results h3 { font-family: 'Playfair Display', serif; color: var(--maroon); margin-bottom: 8px; font-size: 1.4rem; }
+    #no-results p { color: var(--text-light); }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    footer {
+      background: var(--maroon-dark);
+      color: rgba(255,255,255,0.8);
+    }
+    .footer-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 48px 5% 24px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 40px;
+    }
+    .footer-brand .brand-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+    .footer-brand p { font-size: 0.85rem; line-height: 1.7; max-width: 260px; }
+    .footer-col h4 {
+      color: var(--gold-light);
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .footer-col ul li { font-size: 0.85rem; }
+    .footer-col ul li a:hover { color: var(--gold-light); }
+    .footer-contact li { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; }
+    .footer-bottom {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 16px 5%;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.45);
+    }
+    .footer-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #25D366;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+    .footer-wa:hover { background: #1da851; }
+
+    /* =============================================
+       RESPONSIVE
+    ============================================= */
+    @media (min-width: 768px) {
+      .hero-float { display: block; }
+    }
+    @media (max-width: 900px) {
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+      .footer-brand { grid-column: 1 / -1; }
+    }
+    @media (max-width: 600px) {
+      .header-top { padding: 0 4%; }
+      .logo-text .tagline { display: none; }
+      .search-wrap { max-width: none; }
+      .footer-inner { grid-template-columns: 1fr; gap: 28px; }
+      main { padding: 32px 4% 60px; }
+      #hero { padding: 44px 4% 52px; }
+    }
+    @media (max-width: 380px) {
+      .header-actions .icon-btn:last-child { display: none; }
+    }
+  </style>
+</head>
+<body class="bg-pattern">
+
+  <!-- ============ HEADER ============ -->
+  <header id="site-header">
+    <div class="header-top">
+      <!-- Logo -->
+      <a href="#" class="logo-wrap" aria-label="Virasat Textiles Home">
+        <div class="logo-icon">🪡</div>
+        <div class="logo-text">
+          <span class="name">Virasat</span>
+          <span class="tagline">Premium Textiles</span>
+        </div>
+      </a>
+
+      <!-- Search -->
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="search" id="search-input" placeholder="Search sarees, scarves, shirts…" aria-label="Search products" />
+      </div>
+
+      <!-- Header icons -->
+      <div class="header-actions">
+        <button class="icon-btn" title="Wishlist" aria-label="Wishlist">🤍</button>
+        <button class="icon-btn" title="WhatsApp" aria-label="Chat on WhatsApp" onclick="window.open('https://wa.me/919866072151','_blank')">💬</button>
+      </div>
+    </div>
+
+    <!-- Category nav -->
+    <nav id="category-nav" aria-label="Product categories">
+      <ul class="nav-list" id="nav-list">
+        <li><a href="#" class="active" data-cat="all">All Products</a></li>
+        <li><a href="#" data-cat="scarves">Scarves</a></li>
+        <li><a href="#" data-cat="sarees">Sarees</a></li>
+        <li><a href="#" data-cat="dress-materials">Dress Materials</a></li>
+        <li><a href="#" data-cat="handkerchiefs">Handkerchiefs</a></li>
+        <li><a href="#" data-cat="scrunchies">Scrunchies</a></li>
+        <li><a href="#" data-cat="bedsheets">Bedsheets</a></li>
+        <li><a href="#" data-cat="pillow-covers">Pillow Covers</a></li>
+        <li><a href="#" data-cat="curtains">Curtains</a></li>
+        <li><a href="#" data-cat="shirts">Shirts</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section id="hero" aria-label="Hero banner">
+    <div class="hero-content">
+      <span class="hero-eyebrow">✦ Handcrafted in India</span>
+      <h1 class="hero-title">
+        Wear the <em>Heritage</em><br>of Indian Textiles
+      </h1>
+      <p class="hero-sub">
+        Authentic fabrics, timeless weaves — from silk sarees to cotton bedsheets. Order instantly via WhatsApp.
+      </p>
+      <a href="#products" class="hero-btn">
+        🛍️ Shop Now
+      </a>
+    </div>
+    <div class="hero-float" aria-hidden="true">🪷</div>
+  </section>
+
+  <!-- ============ MAIN ============ -->
+  <main id="products">
+
+    <!-- Section header -->
+    <div id="active-category-label">
+      <div class="section-header">
+        <div class="section-title">
+          <span>Explore Collection</span>
+          <span id="active-title">All Products</span>
+        </div>
+        <span class="product-count" id="product-count-badge">90 items</span>
+      </div>
+
+      <!-- Filter pills -->
+      <div class="filter-bar" id="filter-bar" role="group" aria-label="Filter by category">
+        <button class="filter-pill active" data-cat="all">All</button>
+        <button class="filter-pill" data-cat="scarves">Scarves</button>
+        <button class="filter-pill" data-cat="sarees">Sarees</button>
+        <button class="filter-pill" data-cat="dress-materials">Dress Materials</button>
+        <button class="filter-pill" data-cat="handkerchiefs">Handkerchiefs</button>
+        <button class="filter-pill" data-cat="scrunchies">Scrunchies</button>
+        <button class="filter-pill" data-cat="bedsheets">Bedsheets</button>
+        <button class="filter-pill" data-cat="pillow-covers">Pillow Covers</button>
+        <button class="filter-pill" data-cat="curtains">Curtains</button>
+        <button class="filter-pill" data-cat="shirts">Shirts</button>
+      </div>
+    </div>
+
+    <!-- Product grid -->
+    <div id="product-grid" role="list">
+      <!-- Cards injected by JS -->
+    </div>
+    <div id="no-results">
+      <div class="no-icon">🔍</div>
+      <h3>No products found</h3>
+      <p>Try a different search term or browse another category.</p>
+    </div>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="brand-name">🪡 Virasat Textiles</div>
+        <p>Bringing the rich heritage of Indian weaving traditions to your home and wardrobe. Every thread tells a story.</p>
+        <br/>
+        <a href="https://wa.me/91XXXXXXXXXX" target="_blank" class="footer-wa" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Chat with us
+        </a>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="#">Scarves</a></li>
+          <li><a href="#">Sarees</a></li>
+          <li><a href="#">Dress Materials</a></li>
+          <li><a href="#">Bedsheets</a></li>
+          <li><a href="#">Shirts</a></li>
+          <li><a href="#">Curtains</a></li>
+        </ul>
+      </div>
+      <div class="footer-col footer-contact">
+        <h4>Contact Us</h4>
+        <ul>
+          <li>📱 +91 XXXXXXXXXX</li>
+          <li>📧 hello@virasat.in</li>
+          <li>📍 Surat, Gujarat, India</li>
+          <li>⏰ Mon–Sat, 9am–7pm</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Virasat Textiles. All rights reserved.</span>
+      <span>Made with ❤️ in India</span>
+    </div>
+  </footer>
+
+  <!-- ============ TOAST ============ -->
+  <div id="toast" role="status" aria-live="polite">
+    <span class="toast-icon">💬</span>
+    <span id="toast-msg">Redirecting to WhatsApp…</span>
+  </div>
+
+  <!-- ============ JAVASCRIPT ============ -->
+  <script>
+    /* -----------------------------------------------
+       WHATSAPP NUMBER — change this one place only
+    ----------------------------------------------- */
+    const WA_NUMBER = '91XXXXXXXXXX';
+
+    /* -----------------------------------------------
+       PRODUCT DATA  (10 per category)
+       Images: assets/<category>/1.jpg … 10.jpg
+       Replace with your real images.
+    ----------------------------------------------- */
+    const PRODUCTS = [
+      // ── SCARVES (10) ──────────────────────────────
+      { id:'sc01', cat:'scarves',  name:'Banarasi Silk Scarf',         price:699,  original:899,  badge:'sale', desc:'Handwoven Banarasi silk with zari motifs. One size.',                img:'assets/scarves/1.jpg' },
+      { id:'sc02', cat:'scarves',  name:'Pashmina Wrap Scarf',         price:1299, original:null, badge:'new',  desc:'Pure pashmina from Kashmir. Feather-light warmth.',                img:'assets/scarves/2.jpg' },
+      { id:'sc03', cat:'scarves',  name:'Cotton Ikat Scarf',           price:399,  original:499,  badge:'sale', desc:'Hand-printed ikat pattern on pure cotton.',                        img:'assets/scarves/3.jpg' },
+      { id:'sc04', cat:'scarves',  name:'Chiffon Floral Dupatta',      price:549,  original:null, badge:null,   desc:'Lightweight chiffon with delicate floral border.',                 img:'assets/scarves/4.jpg' },
+      { id:'sc05', cat:'scarves',  name:'Ajrakh Block Print Scarf',    price:799,  original:null, badge:'new',  desc:'Natural dye block prints from Kutch artisans.',                    img:'assets/scarves/5.jpg' },
+      { id:'sc06', cat:'scarves',  name:'Woollen Phulkari Shawl',      price:1099, original:1399, badge:'sale', desc:'Phulkari embroidery on soft wool. Winter essential.',               img:'assets/scarves/6.jpg' },
+      { id:'sc07', cat:'scarves',  name:'Chanderi Silk Scarf',         price:899,  original:null, badge:null,   desc:'Sheer Chanderi with golden border work.',                          img:'assets/scarves/7.jpg' },
+      { id:'sc08', cat:'scarves',  name:'Modal Tie-Dye Scarf',         price:459,  original:null, badge:'new',  desc:'Bandhani tie-dye on breathable modal fabric.',                     img:'assets/scarves/8.jpg' },
+      { id:'sc09', cat:'scarves',  name:'Linen Embroidered Stole',     price:649,  original:799,  badge:'sale', desc:'Hand-embroidered linen stole. Reversible design.',                 img:'assets/scarves/9.jpg' },
+      { id:'sc10', cat:'scarves',  name:'Georgette Sequin Scarf',      price:749,  original:null, badge:null,   desc:'Festive georgette with scattered sequin work.',                    img:'assets/scarves/10.jpg' },
+
+      // ── SAREES (10) ───────────────────────────────
+      { id:'sa01', cat:'sarees',   name:'Kanjivaram Silk Saree',       price:8499, original:9999, badge:'sale', desc:'Pure mulberry silk with temple border. Wedding collection.',        img:'assets/sarees/1.jpg' },
+      { id:'sa02', cat:'sarees',   name:'Banarasi Brocade Saree',      price:6999, original:null, badge:'new',  desc:'Heavy brocade with real zari threadwork.',                          img:'assets/sarees/2.jpg' },
+      { id:'sa03', cat:'sarees',   name:'Soft Silk Patola Saree',      price:5499, original:6499, badge:'sale', desc:'Double ikat patola from Patan weavers.',                            img:'assets/sarees/3.jpg' },
+      { id:'sa04', cat:'sarees',   name:'Cotton Tant Saree',           price:1299, original:null, badge:null,   desc:'Handloom cotton tant. Everyday comfort.',                           img:'assets/sarees/4.jpg' },
+      { id:'sa05', cat:'sarees',   name:'Mysore Crepe Silk Saree',     price:3899, original:null, badge:'new',  desc:'Lightweight crepe silk. Drapes beautifully.',                       img:'assets/sarees/5.jpg' },
+      { id:'sa06', cat:'sarees',   name:'Chanderi Cotton Saree',       price:2499, original:2999, badge:'sale', desc:'Sheer Chanderi weave with zari checks.',                            img:'assets/sarees/6.jpg' },
+      { id:'sa07', cat:'sarees',   name:'Gadwal Silk Saree',           price:4799, original:null, badge:null,   desc:'Interlocked weave technique from Telangana.',                       img:'assets/sarees/7.jpg' },
+      { id:'sa08', cat:'sarees',   name:'Linen Handloom Saree',        price:1899, original:null, badge:'new',  desc:'Natural linen handloom. Breathable & elegant.',                     img:'assets/sarees/8.jpg' },
+      { id:'sa09', cat:'sarees',   name:'Pochampally Ikat Saree',      price:3299, original:3999, badge:'sale', desc:'Traditional ikat from Pochampally weavers.',                        img:'assets/sarees/9.jpg' },
+      { id:'sa10', cat:'sarees',   name:'Maheshwari Silk Saree',       price:4199, original:null, badge:null,   desc:'Classic Maheshwari weave with reversible border.',                  img:'assets/sarees/10.jpg' },
+
+      // ── DRESS MATERIALS (10) ─────────────────────
+      { id:'dm01', cat:'dress-materials', name:'Kota Doria Suit Set',       price:1299, original:1599, badge:'sale', desc:'Three-piece Kota doria with digital print dupatta.',     img:'assets/dress-materials/1.jpg' },
+      { id:'dm02', cat:'dress-materials', name:'Chikankari Lawn Set',        price:1699, original:null, badge:'new',  desc:'Lucknowi chikankari embroidery on soft lawn fabric.',    img:'assets/dress-materials/2.jpg' },
+      { id:'dm03', cat:'dress-materials', name:'Chanderi Suit Fabric',       price:999,  original:1199, badge:'sale', desc:'Un-stitched Chanderi with matching dupatta.',             img:'assets/dress-materials/3.jpg' },
+      { id:'dm04', cat:'dress-materials', name:'Georgette Anarkali Fabric',  price:1499, original:null, badge:null,   desc:'Heavy georgette with mirror work border.',               img:'assets/dress-materials/4.jpg' },
+      { id:'dm05', cat:'dress-materials', name:'Cotton Cambric Set',         price:799,  original:null, badge:'new',  desc:'Summer-ready cambric with block-print top.',             img:'assets/dress-materials/5.jpg' },
+      { id:'dm06', cat:'dress-materials', name:'Silk Georgette Dress Fabric',price:1899, original:2299, badge:'sale', desc:'Silk-georgette blend. Rich texture, easy drape.',        img:'assets/dress-materials/6.jpg' },
+      { id:'dm07', cat:'dress-materials', name:'Rayon Floral Print Set',     price:699,  original:null, badge:null,   desc:'Soft rayon with all-over floral print.',                 img:'assets/dress-materials/7.jpg' },
+      { id:'dm08', cat:'dress-materials', name:'Velvet Embroidered Fabric',  price:2499, original:null, badge:'new',  desc:'Velvet base with zardosi embroidery. Festival wear.',    img:'assets/dress-materials/8.jpg' },
+      { id:'dm09', cat:'dress-materials', name:'Linen Shibori Set',          price:1199, original:1399, badge:'sale', desc:'Shibori tie-dye on handwoven linen. Boho vibes.',        img:'assets/dress-materials/9.jpg' },
+      { id:'dm10', cat:'dress-materials', name:'Pure Tussar Suit Fabric',    price:1799, original:null, badge:null,   desc:'Natural tussar silk. Raw texture, earthy tones.',        img:'assets/dress-materials/10.jpg' },
+
+      // ── HANDKERCHIEFS (10) ───────────────────────
+      { id:'hk01', cat:'handkerchiefs', name:'Embroidered Cotton Hanky',    price:129,  original:null, badge:null,   desc:'Soft combed cotton with delicate embroidery edge.',      img:'assets/handkerchiefs/1.jpg' },
+      { id:'hk02', cat:'handkerchiefs', name:'Batik Print Hanky Set of 3',  price:249,  original:299,  badge:'sale', desc:'Set of 3 batik-printed cotton handkerchiefs.',           img:'assets/handkerchiefs/2.jpg' },
+      { id:'hk03', cat:'handkerchiefs', name:'Silk Pocket Square',          price:349,  original:null, badge:'new',  desc:'Pure silk pocket square. Men\'s formal collection.',     img:'assets/handkerchiefs/3.jpg' },
+      { id:'hk04', cat:'handkerchiefs', name:'Phulkari Embroidery Hanky',   price:199,  original:null, badge:null,   desc:'Phulkari motifs on white cotton. Handmade.',             img:'assets/handkerchiefs/4.jpg' },
+      { id:'hk05', cat:'handkerchiefs', name:'Linen Monogram Hanky',        price:279,  original:null, badge:'new',  desc:'Customisable monogram on pure linen.',                   img:'assets/handkerchiefs/5.jpg' },
+      { id:'hk06', cat:'handkerchiefs', name:'Ajrakh Print Hanky',          price:159,  original:199,  badge:'sale', desc:'Natural dye Ajrakh print from Kutch.',                   img:'assets/handkerchiefs/6.jpg' },
+      { id:'hk07', cat:'handkerchiefs', name:'Khadi Cotton Hanky Set',      price:219,  original:null, badge:null,   desc:'Handspun khadi cotton. Set of 4.',                       img:'assets/handkerchiefs/7.jpg' },
+      { id:'hk08', cat:'handkerchiefs', name:'Satin Border Hanky',          price:149,  original:null, badge:null,   desc:'Cotton base with satin border. Crisp finish.',           img:'assets/handkerchiefs/8.jpg' },
+      { id:'hk09', cat:'handkerchiefs', name:'Chikankari Hanky',            price:229,  original:279,  badge:'sale', desc:'Lucknowi chikankari on white cotton.',                   img:'assets/handkerchiefs/9.jpg' },
+      { id:'hk10', cat:'handkerchiefs', name:'Tie-Dye Bandana Set',         price:299,  original:null, badge:'new',  desc:'Bandhani tie-dye. Set of 3 in mix colours.',             img:'assets/handkerchiefs/10.jpg' },
+
+      // ── SCRUNCHIES (10) ──────────────────────────
+      { id:'sr01', cat:'scrunchies', name:'Banarasi Silk Scrunchie',      price:199,  original:null, badge:'new',  desc:'Brocade Banarasi silk. Hair-friendly elastic.',           img:'assets/scrunchies/1.jpg' },
+      { id:'sr02', cat:'scrunchies', name:'Velvet Boho Scrunchie',        price:149,  original:null, badge:null,   desc:'Plush velvet in jewel tones. Thick elastic.',             img:'assets/scrunchies/2.jpg' },
+      { id:'sr03', cat:'scrunchies', name:'Cotton Ikat Scrunchie Set',    price:299,  original:349,  badge:'sale', desc:'Set of 4 ikat-print cotton scrunchies.',                  img:'assets/scrunchies/3.jpg' },
+      { id:'sr04', cat:'scrunchies', name:'Embroidered Satin Scrunchie',  price:249,  original:null, badge:'new',  desc:'Satin with mirror work embroidery. Festive.',             img:'assets/scrunchies/4.jpg' },
+      { id:'sr05', cat:'scrunchies', name:'Tie-Dye Muslin Scrunchie',     price:129,  original:null, badge:null,   desc:'Bandhani muslin. Light and breathable.',                  img:'assets/scrunchies/5.jpg' },
+      { id:'sr06', cat:'scrunchies', name:'Chanderi Silk Scrunchie',      price:179,  original:219,  badge:'sale', desc:'Sheer Chanderi fabric. Elegant everyday pick.',           img:'assets/scrunchies/6.jpg' },
+      { id:'sr07', cat:'scrunchies', name:'Chikankari Scrunchie Set',     price:349,  original:null, badge:'new',  desc:'Chikankari hand-embroidery. Set of 3.',                   img:'assets/scrunchies/7.jpg' },
+      { id:'sr08', cat:'scrunchies', name:'Floral Georgette Scrunchie',   price:159,  original:null, badge:null,   desc:'Lightweight georgette with floral prints.',               img:'assets/scrunchies/8.jpg' },
+      { id:'sr09', cat:'scrunchies', name:'Block Print Kota Scrunchie',   price:189,  original:229,  badge:'sale', desc:'Kota doria with block print. Airy texture.',              img:'assets/scrunchies/9.jpg' },
+      { id:'sr10', cat:'scrunchies', name:'Phulkari Velvet Scrunchie',    price:219,  original:null, badge:'new',  desc:'Phulkari embroidery on velvet base.',                     img:'assets/scrunchies/10.jpg' },
+
+      // ── BEDSHEETS (10) ───────────────────────────
+      { id:'bs01', cat:'bedsheets', name:'Pure Cotton Jaipuri Bedsheet',   price:1299, original:1599, badge:'sale', desc:'400 TC pure cotton with block print. King size.',         img:'assets/bedsheets/1.jpg' },
+      { id:'bs02', cat:'bedsheets', name:'Mul Cotton Dohar Bedsheet',      price:999,  original:null, badge:'new',  desc:'Double layer mul cotton. Reversible print.',              img:'assets/bedsheets/2.jpg' },
+      { id:'bs03', cat:'bedsheets', name:'Silk Satin Bedsheet Set',        price:2999, original:3499, badge:'sale', desc:'Satin weave silk-polyester. 2 pillow covers included.',   img:'assets/bedsheets/3.jpg' },
+      { id:'bs04', cat:'bedsheets', name:'Handloom Weave Bedsheet',        price:1499, original:null, badge:null,   desc:'Handloom cotton with geometric weave pattern.',            img:'assets/bedsheets/4.jpg' },
+      { id:'bs05', cat:'bedsheets', name:'Bamboo Cotton Bedsheet',         price:1799, original:null, badge:'new',  desc:'Eco-friendly bamboo-cotton blend. Ultra-soft.',           img:'assets/bedsheets/5.jpg' },
+      { id:'bs06', cat:'bedsheets', name:'Floral Kalamkari Bedsheet',      price:1399, original:1699, badge:'sale', desc:'Hand-painted Kalamkari motifs on cotton.',                img:'assets/bedsheets/6.jpg' },
+      { id:'bs07', cat:'bedsheets', name:'Linen Stripe Bedsheet',          price:1899, original:null, badge:null,   desc:'Washed linen with classic stripe pattern.',               img:'assets/bedsheets/7.jpg' },
+      { id:'bs08', cat:'bedsheets', name:'Muslin Mulmul Bedsheet',         price:849,  original:null, badge:'new',  desc:'Soft mulmul muslin. Cool summer sleep.',                  img:'assets/bedsheets/8.jpg' },
+      { id:'bs09', cat:'bedsheets', name:'Printed Microfibre Bedsheet',    price:699,  original:899,  badge:'sale', desc:'High-density microfibre. Easy care, vibrant print.',      img:'assets/bedsheets/9.jpg' },
+      { id:'bs10', cat:'bedsheets', name:'Khadi Cotton Flat Sheet',        price:1099, original:null, badge:null,   desc:'Handspun khadi. Rustic texture, natural feel.',            img:'assets/bedsheets/10.jpg' },
+
+      // ── PILLOW COVERS (10) ───────────────────────
+      { id:'pc01', cat:'pillow-covers', name:'Embroidered Silk Pillow Cover', price:499,  original:599,  badge:'sale', desc:'Zardosi hand-embroidery on dupion silk. 16x16".',      img:'assets/pillow-covers/1.jpg' },
+      { id:'pc02', cat:'pillow-covers', name:'Block Print Cotton Cover',      price:299,  original:null, badge:'new',  desc:'Bagru block print on cotton canvas. Set of 2.',        img:'assets/pillow-covers/2.jpg' },
+      { id:'pc03', cat:'pillow-covers', name:'Ikat Weave Pillow Cover',       price:449,  original:549,  badge:'sale', desc:'Handloom ikat weave. Tight and durable.',              img:'assets/pillow-covers/3.jpg' },
+      { id:'pc04', cat:'pillow-covers', name:'Velvet Boho Pillow Cover',      price:549,  original:null, badge:null,   desc:'Plush velvet with tufted pom-pom edges.',              img:'assets/pillow-covers/4.jpg' },
+      { id:'pc05', cat:'pillow-covers', name:'Kantha Quilted Cover',          price:649,  original:null, badge:'new',  desc:'Hand-stitched kantha quilting on cotton.',             img:'assets/pillow-covers/5.jpg' },
+      { id:'pc06', cat:'pillow-covers', name:'Phulkari Pillow Cover',         price:399,  original:479,  badge:'sale', desc:'Punjab phulkari embroidery. Zipper closure.',          img:'assets/pillow-covers/6.jpg' },
+      { id:'pc07', cat:'pillow-covers', name:'Kalamkari Printed Cover',       price:349,  original:null, badge:null,   desc:'Pen Kalamkari floral motifs on cotton.',               img:'assets/pillow-covers/7.jpg' },
+      { id:'pc08', cat:'pillow-covers', name:'Jute Cushion Cover',            price:299,  original:null, badge:'new',  desc:'Natural jute weave with cotton back panel.',           img:'assets/pillow-covers/8.jpg' },
+      { id:'pc09', cat:'pillow-covers', name:'Mirror Work Pillow Cover',      price:599,  original:699,  badge:'sale', desc:'Rajasthani mirror embroidery. Vibrant colours.',       img:'assets/pillow-covers/9.jpg' },
+      { id:'pc10', cat:'pillow-covers', name:'Linen Pleated Pillow Cover',    price:449,  original:null, badge:null,   desc:'Washed linen with box-pleat front.',                   img:'assets/pillow-covers/10.jpg' },
+
+      // ── CURTAINS (10) ────────────────────────────
+      { id:'cu01', cat:'curtains', name:'Sheer Linen Curtain (2 pc)',      price:1999, original:2499, badge:'sale', desc:'Sheer linen, 7 ft. Pair. Light filtering.',               img:'assets/curtains/1.jpg' },
+      { id:'cu02', cat:'curtains', name:'Block Print Cotton Curtain',      price:1499, original:null, badge:'new',  desc:'Bagru block print. Single panel, 7 ft.',                  img:'assets/curtains/2.jpg' },
+      { id:'cu03', cat:'curtains', name:'Velvet Blackout Curtain',         price:2999, original:3499, badge:'sale', desc:'Thick velvet. Blackout lining. Pair.',                    img:'assets/curtains/3.jpg' },
+      { id:'cu04', cat:'curtains', name:'Ikat Weave Door Curtain',         price:1799, original:null, badge:null,   desc:'Handloom ikat. Single panel, standard door size.',        img:'assets/curtains/4.jpg' },
+      { id:'cu05', cat:'curtains', name:'Embroidered Silk Curtain',        price:3999, original:null, badge:'new',  desc:'Zardosi border on silk organza. Pair.',                   img:'assets/curtains/5.jpg' },
+      { id:'cu06', cat:'curtains', name:'Jute Woven Curtain',              price:1299, original:1599, badge:'sale', desc:'Natural jute weave. Eco-friendly. Single.',               img:'assets/curtains/6.jpg' },
+      { id:'cu07', cat:'curtains', name:'Kalamkari Printed Curtain',       price:1699, original:null, badge:null,   desc:'Hand-painted Kalamkari tree of life. Single.',            img:'assets/curtains/7.jpg' },
+      { id:'cu08', cat:'curtains', name:'Chanderi Sheer Curtain',          price:2499, original:null, badge:'new',  desc:'Gossamer Chanderi. 8 ft panel. Pair.',                    img:'assets/curtains/8.jpg' },
+      { id:'cu09', cat:'curtains', name:'Canvas Drop Cloth Curtain',       price:1199, original:1399, badge:'sale', desc:'Heavyweight cotton canvas. Bohemian rustic look.',        img:'assets/curtains/9.jpg' },
+      { id:'cu10', cat:'curtains', name:'Moroccan Tassel Curtain',         price:2199, original:null, badge:null,   desc:'Cotton with handmade tassel trim. Pair.',                 img:'assets/curtains/10.jpg' },
+
+      // ── SHIRTS (10) ──────────────────────────────
+      { id:'sh01', cat:'shirts',   name:'Khadi Cotton Kurta Shirt',       price:1199, original:1399, badge:'sale', desc:'Handspun khadi. Regular fit. S to XXL.',                  img:'assets/shirts/1.jpg' },
+      { id:'sh02', cat:'shirts',   name:'Linen Resort Shirt',             price:1499, original:null, badge:'new',  desc:'Pure linen. Camp collar. Summer essential.',              img:'assets/shirts/2.jpg' },
+      { id:'sh03', cat:'shirts',   name:'Ikat Weave Shirt',               price:1899, original:2199, badge:'sale', desc:'Handloom ikat. Slim fit. Available all sizes.',           img:'assets/shirts/3.jpg' },
+      { id:'sh04', cat:'shirts',   name:'Block Print Cotton Shirt',       price:1299, original:null, badge:null,   desc:'Bagru block print. Button-down. Relaxed fit.',            img:'assets/shirts/4.jpg' },
+      { id:'sh05', cat:'shirts',   name:'Chanderi Silk Blend Shirt',      price:2299, original:null, badge:'new',  desc:'Chanderi-cotton blend. Occasion wear.',                   img:'assets/shirts/5.jpg' },
+      { id:'sh06', cat:'shirts',   name:'Oxford Weave Formal Shirt',      price:999,  original:1199, badge:'sale', desc:'Classic Oxford weave. Slim fit. Easy iron.',              img:'assets/shirts/6.jpg' },
+      { id:'sh07', cat:'shirts',   name:'Batik Print Casual Shirt',       price:1099, original:null, badge:null,   desc:'Hand-batik print. 100% cotton. Relaxed.',                 img:'assets/shirts/7.jpg' },
+      { id:'sh08', cat:'shirts',   name:'Nehru Collar Silk Shirt',        price:2699, original:null, badge:'new',  desc:'Dupion silk. Nehru collar. Festive collection.',          img:'assets/shirts/8.jpg' },
+      { id:'sh09', cat:'shirts',   name:'Ajrakh Print Shirt',             price:1699, original:1999, badge:'sale', desc:'Natural dye Ajrakh motifs. Regular fit.',                 img:'assets/shirts/9.jpg' },
+      { id:'sh10', cat:'shirts',   name:'Linen Grandad Collar Shirt',     price:1399, original:null, badge:null,   desc:'Washed linen. Grandad collar. Contemporary.',             img:'assets/shirts/10.jpg' },
+    ];
+
+    /* -----------------------------------------------
+       CATEGORY LABELS
+    ----------------------------------------------- */
+    const CAT_LABELS = {
+      'all': 'All Products',
+      'scarves': 'Scarves',
+      'sarees': 'Sarees',
+      'dress-materials': 'Dress Materials',
+      'handkerchiefs': 'Handkerchiefs',
+      'scrunchies': 'Scrunchies',
+      'bedsheets': 'Bedsheets',
+      'pillow-covers': 'Pillow Covers',
+      'curtains': 'Curtains',
+      'shirts': 'Shirts',
+    };
+
+    /* -----------------------------------------------
+       STATE
+    ----------------------------------------------- */
+    let activeCategory = 'all';
+    let searchQuery = '';
+    let quantities = {};          // { productId: number }
+    PRODUCTS.forEach(p => quantities[p.id] = 1);
+
+    /* -----------------------------------------------
+       UTILS
+    ----------------------------------------------- */
+    function fmt(n) {
+      return '₹' + n.toLocaleString('en-IN');
+    }
+
+    function showToast(msg = 'Redirecting to WhatsApp…') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3200);
+    }
+
+    /* -----------------------------------------------
+       PLACEHOLDER IMAGE — used when real image fails
+    ----------------------------------------------- */
+    const PLACEHOLDERS = {
+      'scarves': 'https://images.unsplash.com/photo-1601924351433-3d7544f1a8d4?w=400&q=80',
+      'sarees': 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=400&q=80',
+      'dress-materials': 'https://images.unsplash.com/photo-1509631179647-0177331693ae?w=400&q=80',
+      'handkerchiefs': 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80',
+      'scrunchies': 'https://images.unsplash.com/photo-1622621746668-59fb299bc4d7?w=400&q=80',
+      'bedsheets': 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&q=80',
+      'pillow-covers': 'https://images.unsplash.com/photo-1540574163026-643ea20ade25?w=400&q=80',
+      'curtains': 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80',
+      'shirts': 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=400&q=80',
+    };
+
+    /* -----------------------------------------------
+       RENDER PRODUCTS
+    ----------------------------------------------- */
+    function filteredProducts() {
+      return PRODUCTS.filter(p => {
+        const catMatch = activeCategory === 'all' || p.cat === activeCategory;
+        const q = searchQuery.toLowerCase();
+        const textMatch = !q ||
+          p.name.toLowerCase().includes(q) ||
+          p.desc.toLowerCase().includes(q) ||
+          CAT_LABELS[p.cat].toLowerCase().includes(q);
+        return catMatch && textMatch;
+      });
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      const noRes = document.getElementById('no-results');
+      const badge = document.getElementById('product-count-badge');
+      const title = document.getElementById('active-title');
+      const list = filteredProducts();
+
+      title.textContent = CAT_LABELS[activeCategory] || 'All Products';
+      badge.textContent = list.length + (list.length === 1 ? ' item' : ' items');
+
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        noRes.style.display = 'block';
+        return;
+      }
+      noRes.style.display = 'none';
+
+      grid.innerHTML = list.map((p, i) => {
+        const qty = quantities[p.id];
+        const savePct = p.original ? Math.round((1 - p.price / p.original) * 100) : 0;
+        const badgeHTML = p.badge
+          ? `<span class="card-badge ${p.badge}">${p.badge === 'new' ? '✦ New' : p.badge === 'sale' ? `${savePct}% off` : p.badge}</span>`
+          : '';
+
+        return `
+        <article class="product-card" role="listitem" style="animation-delay:${i * 40}ms" data-id="${p.id}">
+          <div class="card-img-wrap img-zoom">
+            <img
+              src="${p.img}"
+              alt="${p.name}"
+              loading="lazy"
+              onerror="this.src='${PLACEHOLDERS[p.cat]}'"
+            />
+            ${badgeHTML}
+            <button class="wishlist-btn" title="Add to Wishlist" aria-label="Add ${p.name} to wishlist">🤍</button>
+          </div>
+          <div class="card-body">
+            <span class="card-category">${CAT_LABELS[p.cat]}</span>
+            <h3 class="card-name">${p.name}</h3>
+            <p class="card-desc">${p.desc}</p>
+            <div class="card-price-row">
+              <span class="price-display">${fmt(p.price)}</span>
+              ${p.original ? `<span class="price-original">${fmt(p.original)}</span><span class="price-save">Save ${savePct}%</span>` : ''}
+            </div>
+            <div class="qty-row">
+              <span class="qty-label">Qty:</span>
+              <div class="qty-ctrl" role="group" aria-label="Quantity selector">
+                <button class="qty-btn qty-dec" data-id="${p.id}" aria-label="Decrease quantity">−</button>
+                <span class="qty-val" id="qty-${p.id}" aria-live="polite">${qty}</span>
+                <button class="qty-btn qty-inc" data-id="${p.id}" aria-label="Increase quantity">+</button>
+              </div>
+            </div>
+            <button class="wa-btn" data-id="${p.id}" aria-label="Order ${p.name} via WhatsApp">
+              <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              <span class="btn-text">Order via WhatsApp</span>
+              <div class="spinner" aria-hidden="true"></div>
+            </button>
+          </div>
+        </article>`;
+      }).join('');
+    }
+
+    /* -----------------------------------------------
+       WHATSAPP ORDER
+    ----------------------------------------------- */
+    function orderViaWhatsApp(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      const qty = quantities[productId];
+      const total = product.price * qty;
+
+      const message =
+`Hello! 🙏 I would like to place an order from Virasat Textiles:
+
+🛍️ *Product:* ${product.name}
+📦 *Category:* ${CAT_LABELS[product.cat]}
+🔢 *Quantity:* ${qty}
+💰 *Price per unit:* ${fmt(product.price)}
+💵 *Total Amount:* ${fmt(total)}
+
+Please share payment & delivery details. Thank you!`;
+
+      const encodedMsg = encodeURIComponent(message);
+      const waURL = `https://wa.me/${WA_NUMBER}?text=${encodedMsg}`;
+
+      // Animate button
+      const btn = document.querySelector(`.wa-btn[data-id="${productId}"]`);
+      if (btn) {
+        btn.classList.add('loading');
+        setTimeout(() => btn.classList.remove('loading'), 2500);
+      }
+
+      showToast('Redirecting to WhatsApp…');
+
+      setTimeout(() => {
+        window.open(waURL, '_blank', 'noopener,noreferrer');
+      }, 700);
+    }
+
+    /* -----------------------------------------------
+       EVENT DELEGATION
+    ----------------------------------------------- */
+    document.getElementById('product-grid').addEventListener('click', function(e) {
+      const btn = e.target.closest('.wa-btn');
+      if (btn) { orderViaWhatsApp(btn.dataset.id); return; }
+
+      const inc = e.target.closest('.qty-inc');
+      if (inc) {
+        const id = inc.dataset.id;
+        quantities[id] = Math.min(quantities[id] + 1, 99);
+        document.getElementById('qty-' + id).textContent = quantities[id];
+        return;
+      }
+
+      const dec = e.target.closest('.qty-dec');
+      if (dec) {
+        const id = dec.dataset.id;
+        quantities[id] = Math.max(quantities[id] - 1, 1);
+        document.getElementById('qty-' + id).textContent = quantities[id];
+        return;
+      }
+
+      const wishBtn = e.target.closest('.wishlist-btn');
+      if (wishBtn) {
+        wishBtn.textContent = wishBtn.textContent === '🤍' ? '❤️' : '🤍';
+        showToast(wishBtn.textContent === '❤️' ? 'Added to wishlist!' : 'Removed from wishlist');
+        return;
+      }
+    });
+
+    /* -----------------------------------------------
+       CATEGORY FILTER (pills + nav)
+    ----------------------------------------------- */
+    function setCategory(cat) {
+      activeCategory = cat;
+
+      // Pills
+      document.querySelectorAll('.filter-pill').forEach(p => {
+        p.classList.toggle('active', p.dataset.cat === cat);
+      });
+      // Nav links
+      document.querySelectorAll('#nav-list a').forEach(a => {
+        a.classList.toggle('active', a.dataset.cat === cat);
+      });
+
+      renderProducts();
+    }
+
+    document.getElementById('filter-bar').addEventListener('click', e => {
+      const pill = e.target.closest('.filter-pill');
+      if (pill) setCategory(pill.dataset.cat);
+    });
+
+    document.getElementById('nav-list').addEventListener('click', e => {
+      const link = e.target.closest('a[data-cat]');
+      if (link) {
+        e.preventDefault();
+        setCategory(link.dataset.cat);
+        document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+
+    /* -----------------------------------------------
+       SEARCH
+    ----------------------------------------------- */
+    let searchTimer;
+    document.getElementById('search-input').addEventListener('input', e => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        searchQuery = e.target.value.trim();
+        renderProducts();
+      }, 220);
+    });
+
+    /* -----------------------------------------------
+       INITIAL RENDER
+    ----------------------------------------------- */
+    renderProducts();
+  </script>
+</body>
+</html>
